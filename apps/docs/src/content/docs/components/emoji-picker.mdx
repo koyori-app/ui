@@ -1,0 +1,56 @@
+---
+title: EmojiPicker
+description: 全絵文字を分類で切り替え、名前とキーワードで検索して選ぶパネル。
+---
+
+EmojiPicker は、全絵文字から 1 つを選ぶパネルです。開閉は Dialog や Dropdown などでアプリ側が行います。
+絵文字データはパッケージに含まれません。[emojibase-data](https://emojibase.dev/) のデータをそのまま渡せます。
+アプリ側が用意した数個の候補と画像でアイコンを設定するなら [IconPicker](../icon-picker/) を使います。
+
+## 使い方
+
+```tsx
+// React
+import emojis from 'emojibase-data/ja/compact.json';
+import messages from 'emojibase-data/ja/messages.json';
+
+<EmojiPicker id="emoji" emojis={emojis} groups={messages.groups} value={emoji} onSelect={setEmoji} />
+```
+
+```vue
+<!-- Vue -->
+<EmojiPicker id="emoji" :emojis="emojis" :groups="messages.groups" :value="emoji"
+  :on-select="(value) => (emoji = value)" />
+```
+
+肌の色などの部品（`component` の分類）を分類から外すなら、`messages.groups.filter((group) => group.key !== 'component')` を渡します。
+
+## Props
+
+| 名前 | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `id` | `string` | 必須 | ページ内で一意で、サーバーとクライアントの描画で同じ値。分類のツールチップの id に使う |
+| `emojis` | `EmojiPickerItem[]` | 必須 | `{ unicode, label, tags?, group? }`。`compact.json` と同じ形で、ほかのフィールドは無視する |
+| `groups` | `EmojiPickerGroup[]` | 必須 | `{ order, message }`。`messages.json` の `groups` と同じ形。並びが分類のボタンの順で、絵文字の無い分類は出さない |
+| `value` | `string` | — | 現在の絵文字。`aria-pressed` で示す |
+| `onSelect` | `(emoji: string) => void` | — | 選んだ絵文字（`unicode`）の通知 |
+
+`group` が `groups` のどの `order` とも合わない絵文字は、どの分類にも出ず検索でだけ見つかります。同じ `unicode` は最初の 1 つだけ並べます。肌の色の違いと「最近使った」は扱いません。
+
+## 操作とアクセシビリティ
+
+- Tab で 検索欄 → 分類 → 絵文字の一覧 の順に移ります。
+- 検索欄の下は、左に分類の縦の列、右に一覧です。分類が多ければ列の中でスクロールします。
+- 分類は縦の `role="toolbar"`（「絵文字の分類」）のボタン列で、選んでいる分類を `aria-pressed` と塗りで示します。Tab で届くのは選んでいる分類だけで、↑ ↓ / Home / End で移り（端で止まる）、Enter / Space で選びます。
+- 分類のボタンは、その分類の最初の絵文字をアイコンにし、分類名（`aria-label`）で読み上げます。ホバーとフォーカスで分類名を Tooltip に出します。
+- 一覧は `role="group"`（「絵文字の候補」）です。
+- 検索語があると、分類を問わず `label` と `tags` の部分一致（大文字小文字と前後の空白を無視）で絞ります。分類の列は出したままで、どの分類も押されていない状態になります。検索中に分類を押すと、検索語を消してその分類に切り替えます。該当が無ければ `role="status"` で知らせます。
+- 一覧は IconPicker と同じ roving tabindex です。現在の絵文字（無ければ先頭）から入り、← → で 1 つ、↑ ↓ で 1 行、Home / End で端へ移ります。
+- Enter / Space / クリックで選びます。候補の読み上げ名は絵文字の名前（`label`）で、見た目は絵文字だけです。
+
+## 検証
+
+```sh
+pnpm build-storybook
+node scripts/check-emoji-picker.cjs
+```

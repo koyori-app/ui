@@ -424,6 +424,18 @@ Button の中では `icon`（Vue は `#icon`）に `hideLabel` で置き、ボ�
 `node scripts/check-icon-picker.cjs` で計算・生成物・ブラウザー操作を検証します（Storybook のビルド後に実行）。
 [使い方とプレビュー](apps/docs/src/content/docs/components/icon-picker.mdx)を参照してください。
 
+## EmojiPicker
+
+`EmojiPicker` は全絵文字を分類で切り替え、名前・キーワードで検索して 1 つ選ぶパネルです。開閉は Dialog や Dropdown などで利用側が行います。
+絵文字データは同梱しません。`emojis` に `emojibase-data/<locale>/compact.json`、`groups` に同じロケールの `messages.json` の `groups` をそのまま渡せます（例: `<EmojiPicker id="emoji" emojis={compact} groups={messages.groups} value={emoji} onSelect={setEmoji} />`）。`id` はページ内で一意な値で、分類のツールチップの id に使います。
+使うのは `unicode`・`label`・`tags`・`group` と `order`・`message` だけで、肌の色の違いと「最近使った」は扱いません。`group` の無い絵文字は検索でだけ見つかり、同じ絵文字は最初の 1 つだけ並べます。
+検索欄の下は、左に分類の縦の列、右に一覧です。高さは `--koyori-emoji-picker-height`（既定 360px。標準の 9 分類がスクロール無しで並ぶ）で、囲む要素で上書きできます。分類のボタンはその分類の最初の絵文字をアイコンにし、分類名で読み上げ、ホバー・フォーカスで Tooltip に分類名を出します。
+検索語があると分類を問わず `label` と `tags` の部分一致（大文字小文字と前後の空白を無視）で絞り、どの分類も押されていない状態にします（列は出したまま）。検索中に分類を押すと検索語を消してその分類に切り替えます。該当が無ければ `role="status"` で知らせます。
+Tab で 検索欄 → 分類 → 一覧 の順に移ります。分類は縦の `role="toolbar"` で、選んでいる分類（`aria-pressed`）にだけ Tab で届き、↑ ↓ / Home / End で移って Enter / Space で選びます。一覧は IconPicker と同じ roving tabindex（← → ↑ ↓・Home / End）で、Enter / Space で選び、候補は絵文字の名前で読み上げます。
+IconPicker は利用側が渡した数個の候補と画像でアイコンを設定する部品で、こちらは全絵文字から選ぶ部品です。
+`node scripts/check-emoji-picker.cjs` で絞り込み・生成物・ブラウザー操作を検証します（Storybook のビルド後に実行）。
+[使い方](apps/docs/src/content/docs/components/emoji-picker.mdx)を参照してください。
+
 ## Pagination
 
 `Pagination` は「1–20 / 120 件」の範囲、ページ番号、前へ・次へ のボタンで、一覧をページ単位で行き来する部品です。

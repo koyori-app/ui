@@ -45,6 +45,8 @@ export { default as Switch, type SwitchProps } from './generated/components/Swit
 export { default as EyeIcon, type EyeIconProps } from './generated/components/EyeIcon/EyeIcon.vue';
 export { default as EyeOffIcon, type EyeOffIconProps } from './generated/components/EyeOffIcon/EyeOffIcon.vue';
 export { default as IconPicker, type IconPickerProps } from './generated/components/IconPicker/IconPicker.vue';
+export { default as EmojiPicker, type EmojiPickerProps } from './generated/components/EmojiPicker/EmojiPicker.vue';
+export { type EmojiPickerItem, type EmojiPickerGroup } from './generated/components/EmojiPicker/emoji-picker.js';
 export { default as Spinner, type SpinnerProps } from './generated/components/Spinner/Spinner.vue';
 export { default as Meter, type MeterProps } from './generated/components/Meter/Meter.vue';
 export type { MeterTone } from './generated/components/Meter/meter.js';

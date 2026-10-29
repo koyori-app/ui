@@ -23,7 +23,8 @@
     "@builder.io/mitosis": "0.14.0",
     "@builder.io/mitosis-cli": "0.14.0",
     "@types/node": "24.13.3",
-    "typescript": "6.0.3",
-    "prettier": "3.9.6"
+    "emojibase-data": "18.0.0",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3"
   }
 }

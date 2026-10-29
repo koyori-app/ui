@@ -1,0 +1,101 @@
+@import '../tokens.css';
+
+.root {
+  display: grid;
+  gap: var(--koyori-space-sm);
+  min-width: 0;
+  color: var(--koyori-color-text);
+  font: var(--koyori-font-size-sm)/var(--koyori-line-height-sm) var(--koyori-font-family);
+}
+
+/* 検索欄の下は、左に分類の縦の列、右に一覧。1 分類で数百個になるので高さを固定し、どちらも列の中だけをスクロールさせる。 */
+.body {
+  display: flex;
+  gap: var(--koyori-space-sm);
+  height: var(--koyori-emoji-picker-height);
+}
+
+/* 分類はその分類の最初の絵文字を並べた縦の列。選んでいる分類は塗りで示す。 */
+.groups {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--koyori-space-xs);
+  overflow-y: auto;
+  padding-right: var(--koyori-space-xs);
+  border-right: 1px solid var(--koyori-color-border);
+}
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--koyori-control-height-sm);
+  height: var(--koyori-control-height-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--koyori-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.group[aria-pressed='true'] { background: var(--koyori-color-selection); }
+
+/* Tooltip の外向きのフォーカス枠は列のスクロールで切れるので、内側に描く。 */
+.groups .group:focus-visible {
+  outline: var(--koyori-focus-width) solid var(--koyori-focus-color);
+  outline-offset: calc(-1 * var(--koyori-focus-offset));
+}
+
+/* 共通ハイライトは scrollTop を足して位置を求めるので、スクロールしても帯はずれない。 */
+.grid {
+  --highlight-background: var(--koyori-color-surface-hover);
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fill, minmax(var(--koyori-control-height-sm), 1fr));
+  align-content: start;
+  gap: var(--koyori-space-xs);
+  overflow-y: auto;
+}
+
+.emoji {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--koyori-control-height-sm);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--koyori-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.emoji[aria-pressed='true'] {
+  border-color: var(--koyori-color-selection-indicator);
+  background: var(--koyori-color-selection);
+}
+
+.emoji:focus-visible {
+  outline: var(--koyori-focus-width) solid var(--koyori-focus-color);
+  outline-offset: calc(-1 * var(--koyori-focus-width));
+}
+
+.empty { margin: 0; color: var(--koyori-color-text-muted); }
+
+@media (forced-colors: active) {
+  .group[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .emoji[aria-pressed='true'] { border-color: Highlight; }
+}

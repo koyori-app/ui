@@ -35,6 +35,8 @@
   --koyori-sidebar-height: 240px;
   --koyori-drawer-width: 280px;
   --koyori-drawer-height: 60vh;
+  /* 分類の列と一覧の高さ。既定は emojibase の標準 9 分類がスクロール無しで並ぶ高さ（36px × 9 + 4px × 8 = 356px 以上）。 */
+  --koyori-emoji-picker-height: 360px;
   --koyori-menu-width: 200px;
   --koyori-menu-max-height: 360px;
   --koyori-menu-gap: 8px;
