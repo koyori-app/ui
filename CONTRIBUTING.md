@@ -149,11 +149,22 @@ Vue 版と React 版は個別に npm に公開します。
 | `@koyori-app/ui-vue` | `packages/vue/package.json` | `v<version>` |
 | `@koyori-app/ui-react` | `packages/react/package.json` | `react-v<version>` |
 
+初回公開と Trusted Publisher の登録が済んだパッケージは、次の手順で公開します。
+
 1. 対象パッケージの `version` を上げて `main` に取り込みます。
 2. 対応するタグを push すると、[tag-release.yml](.github/workflows/tag-release.yml) が GitHub Release の draft を作成します。
 3. draft を確認して公開すると、[release.yml](.github/workflows/release.yml) が対応するパッケージを npm へ公開します。
 
-React の初回タグ `react-v0.1.0` の公開前に、`@koyori-app` へ公開できる npm の書き込み用トークン（Bypass 2FA を有効にした granular access token）を GitHub Actions の Secret `NPM_REACT_BOOTSTRAP_TOKEN` に登録します。公開後、npm の React パッケージ設定で `koyori-app/ui` の `release.yml` を Trusted Publisher として登録し、`npm publish` を許可します。その後、初回用 Secret を削除できます。
+React 版の初回は、公開権限のある npm アカウントで手元から公開します。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @koyori-app/ui-react pack
+npm login
+npm publish packages/react/koyori-app-ui-react-0.1.0.tgz --access public
+```
+
+初回公開後、npm の React パッケージ設定で `koyori-app/ui` の `release.yml` を Trusted Publisher として登録し、`npm publish` を許可します。
 
 配布物は `pnpm --filter @koyori-app/ui-react pack` または `pnpm --filter @koyori-app/ui-vue pack` で事前確認できます。
 

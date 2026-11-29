@@ -59,9 +59,8 @@ jobs:
       - name: Upgrade npm for trusted publishing
         run: npm install -g npm@latest
 
-      # React 初版の認証だけ Secret を使う。以降は OIDC で公開する。
+      # OIDC で Trusted Publisher として認証する。
       - name: Publish to npm
         env:
           PACKAGE_NAME: ${{ steps.package.outputs.name }}
-          NODE_AUTH_TOKEN: ${{ github.event.release.tag_name == 'react-v0.1.0' && secrets.NPM_REACT_BOOTSTRAP_TOKEN || '' }}
         run: pnpm --filter "$PACKAGE_NAME" publish --provenance --access public --no-git-checks
