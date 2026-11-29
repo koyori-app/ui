@@ -142,14 +142,20 @@ Astro + Starlight によるドキュメントサイトを `apps/docs` に置い�
 
 ## リリース（公開）
 
-`@koyori-app/ui-vue` は npm に公開します。
+Vue 版と React 版は個別に npm に公開します。
 
-1. `packages/vue/package.json` の `version` を上げて `main` に取り込みます。
-2. `v<version>` のタグを作成して push すると、[tag-release.yml](.github/workflows/tag-release.yml) が GitHub Release の draft を作成します。
-3. 内容を確認して Release を公開すると、[release.yml](.github/workflows/release.yml) が npm に publish します（npmjs.com に Trusted Publisher として登録済みのリポジトリ + workflow から OIDC 認証）。
+| パッケージ | バージョンの設定 | タグ |
+| --- | --- | --- |
+| `@koyori-app/ui-vue` | `packages/vue/package.json` | `v<version>` |
+| `@koyori-app/ui-react` | `packages/react/package.json` | `react-v<version>` |
 
-※ 初版のみ手元で `pnpm --filter @koyori-app/ui-vue publish` を実行したうえで Trusted Publisher を登録します。
-配布物（`LICENSE` と `THIRD_PARTY_NOTICES.md` を含む tarball）の事前確認は `pnpm --filter @koyori-app/ui-vue pack`（React は `ui-react`）で行えます。
+1. 対象パッケージの `version` を上げて `main` に取り込みます。
+2. 対応するタグを push すると、[tag-release.yml](.github/workflows/tag-release.yml) が GitHub Release の draft を作成します。
+3. draft を確認して公開すると、[release.yml](.github/workflows/release.yml) が対応するパッケージを npm へ公開します。
+
+React の初回タグ `react-v0.1.0` の公開前に、`@koyori-app` へ公開できる npm の書き込み用トークン（Bypass 2FA を有効にした granular access token）を GitHub Actions の Secret `NPM_REACT_BOOTSTRAP_TOKEN` に登録します。公開後、npm の React パッケージ設定で `koyori-app/ui` の `release.yml` を Trusted Publisher として登録し、`npm publish` を許可します。その後、初回用 Secret を削除できます。
+
+配布物は `pnpm --filter @koyori-app/ui-react pack` または `pnpm --filter @koyori-app/ui-vue pack` で事前確認できます。
 
 ## ライセンスと第三者コードの扱い
 

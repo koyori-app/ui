@@ -1,7 +1,5 @@
 name: Release
 
-# 初版は手元で publish し、npmjs.com でこのリポジトリ + この workflow を
-# Trusted Publisher として登録する。以降は GitHub Release の公開で自動 publish。
 # tag-release.yml が draft Release を作る → 確認して Publish → この workflow が動く。
 on:
   release:
@@ -28,19 +26,42 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
+      - name: Select package for tag
+        id: package
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          case "$TAG" in
+            react-v[0-9]*) package=react; version="${TAG#react-v}" ;;
+            v[0-9]*) package=vue; version="${TAG#v}" ;;
+            *) echo "::error::Unsupported release tag: $TAG"; exit 1 ;;
+          esac
+
+          manifest_version=$(node -p 'require(process.argv[1]).version' "./packages/$package/package.json")
+          if [ "$manifest_version" != "$version" ]; then
+            echo "::error::Tag $TAG does not match packages/$package version $manifest_version"
+            exit 1
+          fi
+          echo "name=@koyori-app/ui-$package" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate, build and typecheck @koyori-app/ui-vue
+      - name: Generate, build and typecheck
+        env:
+          PACKAGE_NAME: ${{ steps.package.outputs.name }}
         run: |
           pnpm generate
-          pnpm --filter @koyori-app/ui-vue build
-          pnpm --filter @koyori-app/ui-vue typecheck
+          pnpm --filter "$PACKAGE_NAME" build
+          pnpm --filter "$PACKAGE_NAME" typecheck
 
       # pnpm は publish を npm に委ねる。trusted publishing (OIDC) には npm >= 11.5.1 が要る。
       - name: Upgrade npm for trusted publishing
         run: npm install -g npm@latest
 
-      # NODE_AUTH_TOKEN は不要。OIDC の id-token が自動で交換される。
-      - name: Publish @koyori-app/ui-vue to npm
-        run: pnpm --filter @koyori-app/ui-vue publish --provenance --access public --no-git-checks
+      # React 初版の認証だけ Secret を使う。以降は OIDC で公開する。
+      - name: Publish to npm
+        env:
+          PACKAGE_NAME: ${{ steps.package.outputs.name }}
+          NODE_AUTH_TOKEN: ${{ github.event.release.tag_name == 'react-v0.1.0' && secrets.NPM_REACT_BOOTSTRAP_TOKEN || '' }}
+        run: pnpm --filter "$PACKAGE_NAME" publish --provenance --access public --no-git-checks
