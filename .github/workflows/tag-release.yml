@@ -5,11 +5,11 @@ name: Tag Release
 # workflow_dispatch は既存 tag の draft を作り直す手動復旧用（tag の移動はしない）。
 on:
   push:
-    tags: ['v[0-9]*']
+    tags: ['v[0-9]*', 'react-v[0-9]*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'draft Release を作る既存の tag（例: v0.1.0）'
+        description: 'draft Release を作る既存の tag（例: v0.15.0、react-v0.1.0）'
         required: true
         type: string
 
@@ -53,7 +53,15 @@ jobs:
           tool: git-cliff
 
       - name: Generate changelog
-        run: git-cliff --latest --strip header -o CHANGELOG_RELEASE.md
+        env:
+          TAG: ${{ steps.release_tag.outputs.name }}
+        run: |
+          case "$TAG" in
+            react-v[0-9]*) pattern='^react-v[0-9].*' ;;
+            v[0-9]*) pattern='^v[0-9].*' ;;
+            *) echo "::error::Unsupported release tag: $TAG"; exit 1 ;;
+          esac
+          git-cliff --current --tag-pattern "$pattern" --strip header -o CHANGELOG_RELEASE.md
 
       - name: Create GitHub Release draft
         env:
