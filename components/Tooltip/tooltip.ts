@@ -7,9 +7,27 @@ const SKIP_DELAY_MS = 300;
 let openTooltips = 0;
 let lastClosedAt = Number.NEGATIVE_INFINITY;
 
+// WebKit はクリック・タップで開いたダイアログが移すフォーカスにも :focus-visible を付ける（WebKit bug 247416）。
+// 直前の操作がポインターなら、:focus-visible でもキーボードのフォーカスとみなさない。
+// 最初の Tooltip より前のタップも拾うため、監視はモジュールの読み込み時に始める。
+let lastInput: 'pointer' | 'keyboard' | null = null;
+let watchingInput = false;
+function watchInput() {
+  if (watchingInput || typeof document === 'undefined') return;
+  watchingInput = true;
+  document.addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
+  document.addEventListener('keydown', () => { lastInput = 'keyboard'; }, true);
+}
+watchInput();
+// 操作の前に読み込まれていなかったなどで直前の操作が分からないときは、タッチが主の端末ではキーボードとみなさない。
+const keyboardFocus = (element: Element | null) =>
+  !!element && element.matches(':focus-visible') &&
+  (lastInput === 'keyboard' || (lastInput === null && !matchMedia('(hover: none)').matches));
+
 /** One tooltip owns its listeners, description token and native popover. */
 export function connectTooltip(root: HTMLElement | null, panel: HTMLElement | null) {
   if (!root || !panel) return;
+  watchInput();
   let trigger: HTMLElement | null = null;
   let description = '';
   let hovered = false;
@@ -100,10 +118,11 @@ export function connectTooltip(root: HTMLElement | null, panel: HTMLElement | nu
     if (!panel.hidden || openTooltips > 0 || performance.now() - lastClosedAt < SKIP_DELAY_MS) show();
     else openTimer = setTimeout(show, HOVER_DELAY_MS);
   };
-  const focus = () => {
-    focused = true;
+  // クリック・タップでのフォーカスや、それで開いたダイアログの自動フォーカスでは出さない（HoverCard と同じ）。
+  const focus = (event: FocusEvent) => {
+    focused = keyboardFocus(event.target as Element);
     update();
-    show();
+    if (focused) show();
   };
   const blur = (event: FocusEvent) => {
     if (root.contains(event.relatedTarget as Node)) return;
@@ -134,7 +153,7 @@ export function connectTooltip(root: HTMLElement | null, panel: HTMLElement | nu
   update();
   // Hydration can finish after a pointer or autofocus has already reached the trigger.
   hovered = root.matches(':hover');
-  focused = root.contains(document.activeElement);
+  focused = keyboardFocus(root.querySelector(':focus-visible'));
   if (hovered || focused) show();
   return {
     update,
