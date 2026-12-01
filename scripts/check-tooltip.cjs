@@ -187,7 +187,15 @@ let browser;
       await phone.locator('dialog').evaluate(el => el.showModal());
       assert(await phone.getByRole('button', { name: '補足' }).evaluate(el => el === document.activeElement && el.matches(':focus-visible')));
       await phone.waitForTimeout(400); await phoneTooltip.waitFor({ state: 'hidden' });
+      // Tapping the trigger that already holds the autofocus fires no focusin, yet it is a touch on the trigger itself.
+      await phone.getByRole('button', { name: '補足' }).tap();
+      await phoneTooltip.waitFor({ state: 'visible' });
       await phone.keyboard.press('Tab'); await phone.keyboard.press('Shift+Tab');
+      await phoneTooltip.waitFor({ state: 'visible' });
+      // Touch has no hover, so tapping the trigger itself shows it; tapping something else does not.
+      await phone.getByRole('button', { name: '次へ' }).tap();
+      await phoneTooltip.waitFor({ state: 'hidden' });
+      await phone.getByRole('button', { name: '補足' }).tap();
       await phoneTooltip.waitFor({ state: 'visible' });
       await mobile.close();
 

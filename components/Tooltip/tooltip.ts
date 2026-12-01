@@ -11,12 +11,17 @@ let lastClosedAt = Number.NEGATIVE_INFINITY;
 // 直前の操作がポインターなら、:focus-visible でもキーボードのフォーカスとみなさない。
 // 最初の Tooltip より前のタップも拾うため、監視はモジュールの読み込み時に始める。
 let lastInput: 'pointer' | 'keyboard' | null = null;
+/** 直前にタッチ・ペンで押した要素。マウスはホバーで出すので記録しない */
+let lastTouched: EventTarget | null = null;
 let watchingInput = false;
 function watchInput() {
   if (watchingInput || typeof document === 'undefined') return;
   watchingInput = true;
-  document.addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
-  document.addEventListener('keydown', () => { lastInput = 'keyboard'; }, true);
+  document.addEventListener('pointerdown', event => {
+    lastInput = 'pointer';
+    lastTouched = event.pointerType === 'mouse' ? null : event.target;
+  }, true);
+  document.addEventListener('keydown', () => { lastInput = 'keyboard'; lastTouched = null; }, true);
 }
 watchInput();
 // 操作の前に読み込まれていなかったなどで直前の操作が分からないときは、タッチが主の端末ではキーボードとみなさない。
@@ -118,11 +123,19 @@ export function connectTooltip(root: HTMLElement | null, panel: HTMLElement | nu
     if (!panel.hidden || openTooltips > 0 || performance.now() - lastClosedAt < SKIP_DELAY_MS) show();
     else openTimer = setTimeout(show, HOVER_DELAY_MS);
   };
-  // クリック・タップでのフォーカスや、それで開いたダイアログの自動フォーカスでは出さない（HoverCard と同じ）。
+  // クリックでのフォーカスや、クリック・タップで開いたダイアログの自動フォーカスでは出さない（HoverCard と同じ）。
   const focus = (event: FocusEvent) => {
-    focused = keyboardFocus(event.target as Element);
+    // タッチにはホバーが無いので、トリガー自身を押したフォーカスでは出す（ダイアログが移したフォーカスは押した要素が別）
+    focused = keyboardFocus(event.target as Element) || (lastInput === 'pointer' && lastTouched instanceof Node && root.contains(lastTouched));
     update();
     if (focused) show();
+  };
+  // フォーカス済みのトリガー（ダイアログが自動で移した先など）を押しても focusin は起きないので、押したときにも開く
+  const touch = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse' || !root.contains(document.activeElement)) return;
+    focused = true;
+    update();
+    show();
   };
   const blur = (event: FocusEvent) => {
     if (root.contains(event.relatedTarget as Node)) return;
@@ -141,6 +154,7 @@ export function connectTooltip(root: HTMLElement | null, panel: HTMLElement | nu
   root.addEventListener('pointerleave', leave);
   root.addEventListener('focusin', focus);
   root.addEventListener('focusout', blur);
+  root.addEventListener('pointerdown', touch);
   document.addEventListener('keydown', escape, true);
   window.addEventListener('resize', position);
   window.addEventListener('scroll', position, true);
@@ -166,6 +180,7 @@ export function connectTooltip(root: HTMLElement | null, panel: HTMLElement | nu
       root.removeEventListener('pointerleave', leave);
       root.removeEventListener('focusin', focus);
       root.removeEventListener('focusout', blur);
+      root.removeEventListener('pointerdown', touch);
       document.removeEventListener('keydown', escape, true);
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
