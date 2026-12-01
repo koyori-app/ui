@@ -158,6 +158,38 @@ let browser;
       assert(await trigger.evaluate(el => el === document.activeElement));
       await trigger.press('Escape');
       assert.equal(await page.locator('dialog').evaluate(el => el.open), false, 'next Escape still reaches the dialog');
+      // A dialog opened by a click focuses its first control without :focus-visible, e.g. a navigation drawer on a phone.
+      await story('in-dialog');
+      await page.evaluate(() => {
+        const opener = document.createElement('button');
+        opener.textContent = '開く';
+        opener.addEventListener('click', () => document.querySelector('dialog').showModal());
+        document.querySelector('#storybook-root').prepend(opener);
+      });
+      await page.getByRole('button', { name: '開く' }).click();
+      assert(await page.getByRole('button', { name: '補足' }).evaluate(el => el === document.activeElement && !el.matches(':focus-visible')));
+      await page.waitForTimeout(400); await hidden();
+      await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await visible();
+      // WebKit marks that initial focus :focus-visible even after a click or tap (WebKit bug 247416).
+      // A synthetic pointerdown leaves Chromium's heuristic untouched, so the focus stays :focus-visible here.
+      await story('in-dialog');
+      await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+      await page.locator('dialog').evaluate(el => el.showModal());
+      assert(await trigger.evaluate(el => el === document.activeElement && el.matches(':focus-visible')));
+      await page.waitForTimeout(400); await hidden();
+      await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); await visible();
+      // On a touch-first device, focus with no known input before it (e.g. the code loaded after the tap) is not keyboard focus.
+      const mobile = await browser.newContext({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true });
+      const phone = await mobile.newPage();
+      await phone.goto(`${base}/packages/${framework}/storybook-static/iframe.html?id=components-tooltip--in-dialog&viewMode=story`);
+      const phoneTooltip = phone.locator('[role="tooltip"]').first();
+      await phoneTooltip.waitFor({ state: 'attached' });
+      await phone.locator('dialog').evaluate(el => el.showModal());
+      assert(await phone.getByRole('button', { name: '補足' }).evaluate(el => el === document.activeElement && el.matches(':focus-visible')));
+      await phone.waitForTimeout(400); await phoneTooltip.waitFor({ state: 'hidden' });
+      await phone.keyboard.press('Tab'); await phone.keyboard.press('Shift+Tab');
+      await phoneTooltip.waitFor({ state: 'visible' });
+      await mobile.close();
 
       await story('dynamic');
       await trigger.focus(); await visible();
@@ -178,7 +210,8 @@ let browser;
       await trigger.press('Space');
       assert.equal(await trigger.getAttribute('aria-describedby'), 'existing-description changing-help');
       await page.getByRole('button', { name: '内容を変更' }).click();
-      await trigger.focus(); await visible();
+      // Focus moved by script after a click is not keyboard focus, so return with the keyboard.
+      await page.keyboard.press('Shift+Tab'); await visible();
       assert.equal(await tooltip.innerText(), '変更した説明');
       await page.getByRole('button', { name: '無効を切り替え' }).dispatchEvent('click');
       assert.equal(await trigger.getAttribute('aria-describedby'), 'existing-description', 'disabling removes only the owned description token');
@@ -186,7 +219,7 @@ let browser;
       await trigger.press('Space');
       assert.equal(await trigger.getAttribute('aria-describedby'), 'updated-description', 'child updates remain untouched while disabled');
       await page.getByRole('button', { name: '無効を切り替え' }).click();
-      await trigger.focus(); await visible();
+      await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Shift+Tab'); await visible();
       assert.equal(await trigger.getAttribute('aria-describedby'), 'updated-description changing-help');
       await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' });
       await accessibility();
