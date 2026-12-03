@@ -75,6 +75,8 @@ for (const framework of frameworks) {
   assert.match(css, /--koyori-dialog-width/, `${framework}: ダイアログ幅のトークンがある`);
   assert.match(css, /--koyori-dialog-height/, `${framework}: ダイアログ高さのトークンがある`);
   assert.match(css, /\[data-plain=/, `${framework}: plain の規則がある`);
+  assert.match(css, /\[data-plain=['"]?true['"]?\]\s*\{[^}]*overflow:\s*clip/, `${framework}: plain の dialog 自体はスクロールしない`);
+  assert.match(css, /\[data-plain=['"]?true['"]?\]\s+\.[\w-]*body[\w-]*\s*\{[^}]*overflow-y:\s*auto/, `${framework}: plain で溢れた中身は本文の領域がスクロールする`);
 }
 
 for (const [name, source] of [['Vue', drawerVue], ['React', drawerReact]]) {
@@ -145,6 +147,33 @@ let browser;
       assert(Math.abs(box.x + box.width / 2 - 400) <= 1 && Math.abs(box.y + box.height / 2 - 350) <= 1,
         `${framework}: dialog { margin: 0 } でも中央に出る（${JSON.stringify(box)}）`);
 
+      // plain では、中身の奥の position: absolute（sr-only など）が dialog からはみ出しても、dialog ごとスクロールしない。
+      await story('dialog', 'two-column');
+      await page.waitForFunction(() => document.querySelector('dialog')?.open);
+      const scrollTop = await dialog.evaluate((element) => {
+        const sink = document.createElement('span');
+        sink.style.cssText = 'position: absolute; top: 3000px; width: 1px; height: 1px';
+        element.querySelector('.story-form__main').append(sink);
+        element.scrollTop = 500;
+        element.querySelector('.story-form__main').lastElementChild.scrollIntoView();
+        // 本文の領域（.story-form__columns の親）のはみ出しにも数えない。数えると空白が本文の領域へ移るだけになる。
+        const body = element.querySelector('.story-form__columns').parentElement;
+        return { dialog: element.scrollTop, bodyOverflow: body.scrollHeight - body.clientHeight };
+      });
+      assert.deepEqual(scrollTop, { dialog: 0, bodyOverflow: 0 }, `${framework}: plain の dialog は中身の奥の absolute の要素でスクロールしない`);
+      // 中身が自前でスクロールしなくても、低い画面で溢れた分には本文の領域のスクロールで届く。
+      await page.setViewportSize({ width: 800, height: 200 });
+      const reachable = await dialog.evaluate((element) => {
+        const target = [...element.querySelectorAll('input')].at(-1);
+        target.scrollIntoView({ block: 'end' });
+        const box = target.getBoundingClientRect();
+        const frame = element.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, frameTop: frame.top, frameBottom: frame.bottom, dialogScrollTop: element.scrollTop };
+      });
+      assert(reachable.bottom <= reachable.frameBottom + 1 && reachable.top >= reachable.frameTop - 1 && reachable.dialogScrollTop === 0,
+        `${framework}: plain の dialog で溢れた中身に本文のスクロールで届く（${JSON.stringify(reachable)}）`);
+      await page.setViewportSize({ width: 800, height: 700 });
+
       // onClose で open を変えないなら、ブラウザーが止められずに閉じても開き直す。onClose は Escape ごとに 1 回。
       await story('dialog', 'keep-open');
       await page.getByRole('button', { name: 'ダイアログを開く' }).click();
@@ -174,7 +203,7 @@ let browser;
       assert.deepEqual(errors, [], `${framework}: ページエラーがない`);
       await page.close();
     }
-    console.log(`Dialog の中央寄せ、ブラウザーが閉じたときの同期をブラウザー（${frameworks.join('・')}）で確認しました。`);
+    console.log(`Dialog の中央寄せ、plain でのはみ出し、ブラウザーが閉じたときの同期をブラウザー（${frameworks.join('・')}）で確認しました。`);
   } catch (error) {
     console.error(error);
     process.exitCode = 1;
