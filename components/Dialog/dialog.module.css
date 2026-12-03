@@ -100,8 +100,10 @@
 }
 
 /* plain: 中身が自前でレイアウトを持つとき用。見出しは読み上げにだけ残す。 */
+/* dialog 自体はスクロールさせない。中身の奥にある position: absolute の要素（sr-only など）は基準が dialog になることがあり、dialog ごとスクロールして下に空白が出るため。溢れた中身は body がスクロールする。 */
 .root[data-plain='true'] {
   height: var(--koyori-dialog-height);
+  overflow: clip;
 }
 
 /* 余白のない全面表示。背景クリックの判定のため、panel が dialog を埋める。 */
@@ -125,6 +127,8 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  /* 中身が自前でスクロールしないときの受け皿。dialog を基準にする absolute の要素は、ここのはみ出しに数えない。 */
+  overflow-y: auto;
 }
 
 /* 開いている間は背景をスクロールさせない。閉じれば自動で戻る。 */

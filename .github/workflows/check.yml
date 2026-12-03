@@ -70,3 +70,6 @@ jobs:
 
       - name: IconRailItem の長押しの判定
         run: node scripts/check-icon-rail-logic.cjs
+
+      - name: Dialog・Drawer の開閉同期・生成物の構造・配布 CSS の規則
+        run: node scripts/check-dialog.cjs
