@@ -87,3 +87,6 @@
 @media (prefers-reduced-motion: reduce) {
   .chevron { transition: none; }
 }
+
+/* 共通の button はピル。開閉見出しは行として並ぶので radius-md にする（button を付けて共通の .button より強くする）。 */
+button.trigger { border-radius: var(--koyori-radius-md); }

@@ -50,3 +50,6 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* 共通の button はピル。その場編集の表示は文章の一部として置かれるので radius-md にする（button を付けて共通の .button より強くする）。 */
+button.trigger { border-radius: var(--koyori-radius-md); }

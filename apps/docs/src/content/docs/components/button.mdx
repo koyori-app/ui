@@ -20,10 +20,12 @@ import ButtonPreview from '../../../components/ButtonPreview.astro';
 | --- | --- |
 | `primary` | 画面やフォームの主な操作。例: タスクを作成 |
 | `secondary` | 主な操作を補助する操作。例: 下書きを保存 |
-| `tertiary` | 枠線で区別したい操作。例: キャンセル |
+| `tertiary` | 淡い塗りで控えめに示す操作。例: キャンセル |
 | `ghost` | ツールバーなどで控えめに置く操作。例: 詳細を表示 |
 
-`tone="danger"` は `ghost` と `tertiary` の文字（`tertiary` は枠も）を危険の色にします。「取り下げる」「外す」のように、塗りの `danger` ほど強調しない取り消し系の操作に使います。
+形は角を丸めきったピルです。`secondary` と `tertiary` は枠を持たない不透明な塗りで、塗りの濃さで見分けます（`secondary` が一段濃い）。
+
+`tone="danger"` は `ghost` と `tertiary` の文字を危険の色にします。`tertiary` は塗りの代わりに危険の色の枠になります。「取り下げる」「外す」のように、塗りの `danger` ほど強調しない取り消し系の操作に使います。
 `primary`・`secondary`・`danger` では効きません。色だけに頼らず、ラベルにも結果が分かる語を入れてください。
 
 ## Props・コールバック

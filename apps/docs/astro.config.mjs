@@ -50,6 +50,7 @@ export default defineConfig({
             { label: 'InlineEdit', slug: 'components/inline-edit' },
             { label: 'Meter', slug: 'components/meter' },
             { label: 'Mention', slug: 'components/mention' },
+            { label: 'NavList', slug: 'components/nav-list' },
             { label: 'Pagination', slug: 'components/pagination' },
             { label: 'PasswordInput', slug: 'components/password-input' },
             { label: 'Picker', slug: 'components/picker' },

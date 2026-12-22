@@ -76,8 +76,8 @@ toast.error('保存できませんでした。時間をおいて試してくだ�
 
 - 幅は `--koyori-toast-width`（既定 `360px`）、位置は右下です（`inset-inline-end` のため、右から左へ書く言語では左下）。
   画面が狭いときは幅を `100%` から左右の余白を引いた値に収めます。
-- 種類ごとの色は Alert と同じ共通トークンです。種類ごとに変える場合は `--koyori-color-success` などのトークンを変えます。
-  全種類を同じ色にする場合は、Toaster を囲む要素で `--toast-color`（接頭辞・枠線）と `--toast-background`（背景）を指定します。
+- 面は地と逆の色（`--koyori-color-accent` の地に `--koyori-color-on-accent` の文字）で、種類は色ではなく接頭辞の文字で伝えます。
+  色を変える場合は、Toaster を囲む要素で `--toast-color`（接頭辞・枠線）と `--toast-background`（背景）を指定します。
   上書きするときも、本文と背景は 4.5:1 以上を保ってください。
 - 操作がリンクのときは下線を付けて、ボタン（Button の `tertiary`）と見分けられるようにしています。
 

@@ -61,10 +61,11 @@
   top: 50%;
   left: 0;
   width: 4px;
-  height: 0;
+  /* 縦に伸び縮みさせない（角丸がつぶれて点から生えて見える）。形のまま左の外から滑り込ませる。 */
+  height: 20px;
   border-radius: 0 4px 4px 0;
   background: var(--koyori-color-selection-indicator);
-  transform: translateY(-50%);
+  transform: translate(-100%, -50%);
   pointer-events: none;
 }
 
@@ -93,22 +94,22 @@
 @media (hover: hover) {
   .button:where([data-variant='item']:not(:disabled)):hover { --koyori-icon-tile-radius: 12px; }
   .button:where([data-variant='item']:not(:disabled)):hover .tile > * { background: var(--koyori-color-surface-active); }
-  .button:where([data-variant='item']:not(:disabled)):hover .bar { height: 20px; }
+  .button:where([data-variant='item']:not(:disabled)):hover .bar { transform: translate(0, -50%); }
   .button:where([data-variant='action']:not(:disabled)):hover .action { background: var(--koyori-color-surface-hover); color: var(--koyori-color-text); }
 }
 
 .button:where([data-variant='item']):focus-visible { --koyori-icon-tile-radius: 12px; }
 .button:where([data-variant='item']):focus-visible .tile > * { background: var(--koyori-color-surface-active); }
-.button:where([data-variant='item']):focus-visible .bar { height: 20px; }
+.button:where([data-variant='item']):focus-visible .bar { transform: translate(0, -50%); }
 .button:where([data-variant='action']):focus-visible .action { background: var(--koyori-color-surface-hover); color: var(--koyori-color-text); }
 
 /* 選択中はホバー・フォーカスより後に書き、バーは 32px のまま。 */
 .button[aria-current='true'] { --koyori-icon-tile-radius: 12px; }
 .button[aria-current='true'] .tile > * { background: var(--koyori-color-selection); }
-.button[aria-current='true'] .bar { height: 32px; }
+.button[aria-current='true'] .bar { height: 32px; transform: translate(0, -50%); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bar { transition: height var(--koyori-motion-fast) var(--koyori-ease-out); }
+  .bar { transition: transform 160ms var(--koyori-ease-out), height 160ms var(--koyori-ease-out); }
   .tile, .tile > * { transition: border-radius var(--koyori-motion-fast) var(--koyori-ease-out), background-color var(--koyori-motion-fast) var(--koyori-ease-out); }
 }
 

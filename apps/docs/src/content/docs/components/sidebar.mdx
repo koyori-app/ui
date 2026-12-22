@@ -45,6 +45,7 @@ Vue は `#header`・`#footer` スロット、リンクと Accordion は既定ス
 高さは親要素に合わせ、収まらない場合はナビゲーション部分だけがスクロールします。
 幅は `--koyori-sidebar-width`（既定 `240px`）で変更でき、親要素より広くなりません。
 ページ内での配置は利用側のレイアウトで組みます。
+面やヘッダーを持たないリンクの並びだけが要る場合（設定画面のナビなど）は、[NavList](../nav-list/) を使います。
 
 ## 開閉
 
@@ -123,6 +124,7 @@ const [open, setOpen] = useState(true);
 | `current` | `boolean` | 現在地。背景色と `aria-current="page"` で示す |
 | `disabled` | `boolean` | 移動先と Tab 移動を無効にする |
 | `badge` | `string` | 右端の補足。例: 未読数 `"4"` |
+| `tone` | `'danger'` | 取り消せない操作への入口（削除など）を赤い文字で示す |
 | `icon` | React の要素 | 左端の装飾アイコン。Vue は `#icon` |
 
 `current` はアプリの URL やルーターの状態から渡します。リンク自身は現在地を保持しません。

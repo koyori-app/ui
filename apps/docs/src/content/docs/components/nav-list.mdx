@@ -1,0 +1,29 @@
+---
+title: NavList
+description: 面を持たない、リンクの並びだけのナビゲーション。
+---
+
+import NavListPreview from '../../../components/NavListPreview.astro';
+
+NavList は [Sidebar](../sidebar/) の項目の並びだけを取り出したものです。面・幅・ヘッダー・フッターを持たず、設定画面のナビのように、ページの中へ置くリンクの並びに使います。
+ホバーの動きは Sidebar と同じです。マウスの入った位置から背景が広がり、項目間を移動します。現在地の色は保ち、無効な項目には背景を出しません。
+
+<NavListPreview />
+
+## 基本の使い方
+
+```tsx
+<NavList label="アカウント設定">
+  <SidebarLink label="プロフィール" href="/settings/profile" current />
+  <SidebarLink label="環境設定" href="/settings/preferences" />
+</NavList>
+```
+
+中には SidebarLink と [Accordion](../accordion/) を置きます。ルートは `nav` で、幅は親要素に合わせます。
+Sidebar と違って周りに余白を持たないので、リンクは周りの見出しと同じ位置に並びます。
+
+## Props
+
+| 名前 | 型 | 説明 |
+| --- | --- | --- |
+| `label` | `string` | 必須。ナビゲーション領域の読み上げ名 |

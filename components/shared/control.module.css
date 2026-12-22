@@ -11,7 +11,8 @@
   flex-shrink: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--koyori-radius-md);
+  /* 角を丸めきったピル。欄として見せる引き金（Picker など）は、各部品が radius-md に戻す。 */
+  border-radius: 999px;
   background: transparent;
   color: var(--button-color);
   font-weight: 500;
@@ -67,18 +68,17 @@
   padding-inline: var(--koyori-space-sm);
 }
 
+/* secondary と tertiary は枠を持たない不透明な塗り。塗りの濃さで見分ける（secondary が一段濃い）。 */
 .button[data-variant='secondary'] {
-  --button-background: var(--koyori-color-accent-soft);
-  --button-hover-background: var(--koyori-color-accent-soft-hover);
+  --button-background: var(--koyori-color-fill-strong);
+  --button-hover-background: color-mix(in srgb, var(--koyori-color-fill-strong), var(--koyori-color-text) 8%);
   --button-color: var(--koyori-color-text);
-  --button-border: var(--koyori-color-border);
 }
 
 .button[data-variant='tertiary'] {
-  --button-background: transparent;
-  --button-hover-background: var(--koyori-color-accent-subtle);
+  --button-background: var(--koyori-color-fill);
+  --button-hover-background: var(--koyori-color-fill-strong);
   --button-color: var(--koyori-color-text);
-  --button-border: var(--koyori-color-border);
 }
 
 .button[data-variant='danger'] {
@@ -99,7 +99,9 @@
   --button-color: var(--koyori-color-danger);
 }
 
+/* 赤い tertiary は塗りを持たず、赤い枠で示す。 */
 .button[data-tone='danger'][data-variant='tertiary'] {
+  --button-background: transparent;
   --button-border: var(--koyori-color-danger);
 }
 

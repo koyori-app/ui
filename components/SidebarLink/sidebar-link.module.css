@@ -1,6 +1,8 @@
 @import '../tokens.css';
 
+/* 高さ 36px・角を丸めきった行。高さは rail の正方形の幅にも使うので、行の中だけトークンを差し替える。 */
 .link {
+  --koyori-control-height-sm: 36px;
   display: flex;
   align-items: center;
   gap: var(--koyori-space-md);
@@ -8,7 +10,7 @@
   min-width: 0;
   min-height: var(--koyori-control-height-sm);
   padding: var(--koyori-space-sm) var(--koyori-space-lg);
-  border-radius: var(--koyori-radius-md);
+  border-radius: calc(var(--koyori-control-height-sm) / 2);
   color: var(--koyori-color-text-secondary);
   font-family: var(--koyori-font-family);
   font-size: var(--koyori-font-size-sm);
@@ -32,6 +34,9 @@
   color: var(--koyori-color-text);
   font-weight: 500;
 }
+
+/* 現在地でも赤を保つ。無効のときは、下の規則が無効の色にする。 */
+.link[data-tone='danger'] { color: var(--koyori-color-danger); }
 
 .link:focus-visible {
   outline: var(--koyori-focus-width) solid var(--koyori-focus-color);

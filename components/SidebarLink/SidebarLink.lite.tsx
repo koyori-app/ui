@@ -7,6 +7,8 @@ export interface SidebarLinkProps {
   current?: boolean;
   disabled?: boolean;
   badge?: string;
+  /** 取り消せない操作への入口（削除など）を赤い文字で示す。 */
+  tone?: 'danger';
   /** React: rendered icon. Vue: use the icon slot. */
   icon?: any;
 }
@@ -14,6 +16,7 @@ export interface SidebarLinkProps {
 export default function SidebarLink(props: SidebarLinkProps) {
   return (
     <a class={styles.link} data-hover-item="" href={props.disabled ? undefined : props.href}
+      data-tone={props.tone}
       aria-current={props.current ? 'page' : undefined} aria-disabled={props.disabled || undefined}
       role={props.disabled ? 'link' : undefined} tabIndex={props.disabled ? -1 : undefined}
     >

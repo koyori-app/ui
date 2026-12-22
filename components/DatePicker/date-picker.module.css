@@ -36,8 +36,8 @@
 }
 
 .field .trigger {
-  --button-background: var(--koyori-color-surface);
-  --button-hover-background: var(--koyori-color-surface);
+  --button-background: var(--koyori-color-accent-soft);
+  --button-hover-background: var(--koyori-color-accent-soft);
   --button-border: var(--koyori-color-border-strong);
   --button-press-scale: 1;
   width: 100%;
@@ -60,3 +60,6 @@
 .field .trigger[aria-invalid='true']:not(:disabled) {
   --button-border: var(--koyori-color-danger);
 }
+
+/* 共通の button はピル。日付欄は入力欄と並ぶので radius-md にする（button を付けて共通の .button より強くする）。 */
+button.trigger { border-radius: var(--koyori-radius-md); }

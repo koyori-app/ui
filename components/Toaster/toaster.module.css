@@ -28,10 +28,14 @@
   display: flex;
 }
 
-/* 種類ごとの色は --toast-variant-*。Toaster を囲む要素で --toast-color / --toast-background を指定すると全種類を上書きできる。 */
+/* 地と逆の色の面。種類は接頭辞の文字で伝える。Toaster を囲む要素で --toast-color / --toast-background を指定すると色を替えられる。
+   文字・閉じるボタン・フォーカスの輪も、この面の上の色に差し替える。 */
 .toast {
-  --toast-variant-color: var(--koyori-color-info);
-  --toast-variant-background: var(--koyori-color-info-subtle);
+  --koyori-color-text: var(--koyori-color-on-accent);
+  --koyori-color-text-secondary: var(--koyori-color-on-accent);
+  --koyori-color-surface-hover: var(--koyori-color-accent-hover);
+  --koyori-color-surface-active: var(--koyori-color-accent-hover);
+  --koyori-focus-color: var(--koyori-color-on-accent);
   display: flex;
   /* 狭い幅では本文を細らせず、操作を次の行に回す。 */
   flex-wrap: wrap;
@@ -39,9 +43,9 @@
   gap: var(--koyori-space-md);
   box-sizing: border-box;
   padding: var(--koyori-space-md) var(--koyori-space-lg);
-  border: 1px solid var(--toast-color, var(--toast-variant-color));
-  border-radius: var(--koyori-radius-md);
-  background: var(--toast-background, var(--toast-variant-background));
+  border: 1px solid var(--toast-color, var(--koyori-color-on-accent));
+  border-radius: 24px;
+  background: var(--toast-background, var(--koyori-color-accent));
   color: var(--koyori-color-text);
   box-shadow: var(--koyori-shadow-panel);
   font-family: var(--koyori-font-family);
@@ -51,14 +55,11 @@
   transition: opacity var(--koyori-motion-base) var(--koyori-ease-out), transform var(--koyori-motion-base) var(--koyori-ease-out);
 }
 
-.toast[data-variant='success'] {
-  --toast-variant-color: var(--koyori-color-success);
-  --toast-variant-background: var(--koyori-color-success-subtle);
-}
-
-.toast[data-variant='error'] {
-  --toast-variant-color: var(--koyori-color-danger);
-  --toast-variant-background: var(--koyori-color-danger-subtle);
+/* 操作のボタン（tertiary）は塗りを持たせず、面の上の色の枠で示す。 */
+.toast button[data-variant='tertiary'] {
+  --button-background: transparent;
+  --button-hover-background: var(--koyori-color-accent-hover);
+  --button-border: currentColor;
 }
 
 /* 入場だけ動かす。退場は配列から消えた要素を遅らせて消す仕組みが要るため付けない。 */
@@ -88,7 +89,7 @@
 
 .prefix {
   font-weight: 600;
-  color: var(--toast-color, var(--toast-variant-color));
+  color: var(--toast-color, inherit);
   margin-inline-end: var(--koyori-space-sm);
 }
 
