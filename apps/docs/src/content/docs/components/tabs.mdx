@@ -24,7 +24,7 @@ URL 同期・永続化・データ取得は利用側で管理してください�
 | `onValueChange` | `(value: string) => void`（任意） | 別の有効なタブの選択要求。選択を受け入れる場合は `value` を更新する |
 | `children` | React の要素 | 各タブに対応する `TabPanel`。Vue は default slot |
 
-`TabItem` は `value: string`・`label: string`・`disabled?: boolean` です。
+`TabItem` は `value: string`・`label: string`・`count?: string | number`・`disabled?: boolean` です。`count` を渡すと、タブの名の横に件数などの小さな数字を出します。
 `value` は一覧内で一意で安定した値、`label` は空でない表示名にします。
 各項目に同じ `value` の `TabPanel` を一つずつ置いてください。
 `TabsProps`・`TabItem`・`TabPanelProps` は Vue・React の公開エントリーから import できます。

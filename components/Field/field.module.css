@@ -73,7 +73,8 @@
   padding: var(--koyori-space-sm) var(--koyori-space-lg);
   border: 1px solid var(--koyori-color-border-strong);
   border-radius: var(--koyori-radius-md);
-  background: var(--koyori-color-surface);
+  /* 淡い塗りの欄。塗りは周りの面と 3:1 に届かないので、境は枠（border-strong）が示す。 */
+  background: var(--koyori-color-accent-soft);
   color: var(--koyori-color-text);
   font-family: var(--koyori-font-family);
   font-size: var(--koyori-font-size-sm);
@@ -83,6 +84,12 @@
 
 textarea.control {
   resize: vertical;
+}
+
+/* 1 行の入力欄は上下の余白を持たず、高さを min-height（control-height）に任せる。余白と行の高さで決めると、
+   文字が 16px になるタッチ端末で背が伸び、隣の Combobox やボタンと高さがずれる。 */
+input.control {
+  padding-block: 0;
 }
 
 .control::placeholder {
@@ -131,7 +138,7 @@ textarea.control {
   min-height: var(--koyori-control-height-sm);
   border: 1px solid var(--koyori-color-border-strong);
   border-radius: var(--koyori-radius-md);
-  background: var(--koyori-color-surface);
+  background: var(--koyori-color-accent-soft);
   color: var(--koyori-color-text);
   font-family: var(--koyori-font-family);
   font-size: var(--koyori-font-size-sm);

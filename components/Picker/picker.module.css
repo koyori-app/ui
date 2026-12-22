@@ -126,8 +126,8 @@
 
 /* Match text inputs inside a Field; standalone Pickers keep the ghost surface. */
 .field .trigger {
-  --button-background: var(--koyori-color-surface);
-  --button-hover-background: var(--koyori-color-surface);
+  --button-background: var(--koyori-color-accent-soft);
+  --button-hover-background: var(--koyori-color-accent-soft);
   --button-border: var(--koyori-color-border-strong);
   --button-press-scale: 1;
   width: 100%;
@@ -166,3 +166,6 @@
 @media (pointer: coarse) {
   .search { font-size: max(16px, var(--koyori-font-size-sm)); }
 }
+
+/* 共通の button はピル。選択欄は入力欄と並ぶので radius-md にする（button を付けて共通の .button より強くする）。 */
+button.trigger { border-radius: var(--koyori-radius-md); }

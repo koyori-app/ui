@@ -3,6 +3,8 @@ import { listenToSidebar } from '../Sidebar/sidebar';
 export interface TabItem {
   value: string;
   label: string;
+  /** タブの名の横に出す件数などの小さな数字。 */
+  count?: string | number;
   disabled?: boolean;
 }
 

@@ -52,6 +52,13 @@ for (const [name, path] of [['Vue', 'packages/vue/src/generated/components/Sideb
   assert.match(source, /onRailChange\?\.\(!\s*(props\.)?rail\)/, `${name} 版 Sidebar のつまみが rail を反転して知らせる`);
   assert.match(source, /placement !== ['"]top['"]/, `${name} 版 Sidebar が上下配置ではつまみを出さない`);
 }
+for (const [name, path] of [['Vue', 'packages/vue/src/generated/components/NavList/NavList.vue'], ['React', 'packages/react/src/generated/components/NavList/NavList.tsx']]) {
+  const source = read(path);
+  assert.match(source, /listenToSidebar/, `${name} 版 NavList が Sidebar と同じ処理でホバーの帯を動かす`);
+  assert.match(source, /data-hover-group/, `${name} 版 NavList が帯の範囲を属性で出す`);
+  assert.match(source, /data-hover-highlight/, `${name} 版 NavList が帯を持つ`);
+  assert.match(source, /aria-label=["{]\s*\(?(props\.)?label/, `${name} 版 NavList が nav に読み上げ名を付ける`);
+}
 for (const [name, path] of [['Vue', 'packages/vue/src/generated/components/Button/Button.vue'], ['React', 'packages/react/src/generated/components/Button/Button.tsx']]) {
   const source = read(path);
   assert.match(source, /aria-expanded/, `${name} 版 Button が aria-expanded を出す`);

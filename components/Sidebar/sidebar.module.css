@@ -193,6 +193,8 @@
 
 .items {
   --highlight-opacity: 0;
+  /* 帯は SidebarLink の行（高さ 36px のピル）と同じ形にする。 */
+  --highlight-radius: 18px;
   --sidebar-link-hover-background: transparent;
   position: relative;
   isolation: isolate;

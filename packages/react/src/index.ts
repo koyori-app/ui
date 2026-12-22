@@ -11,6 +11,7 @@ export { default as ButtonGroup, type ButtonGroupProps } from './generated/compo
 export { default as Accordion, type AccordionProps } from './generated/components/Accordion/Accordion.js';
 export { default as Sidebar, type SidebarProps } from './generated/components/Sidebar/Sidebar.js';
 export { default as SidebarLink, type SidebarLinkProps } from './generated/components/SidebarLink/SidebarLink.js';
+export { default as NavList, type NavListProps } from './generated/components/NavList/NavList.js';
 export { default as Avatar, type AvatarProps } from './generated/components/Avatar/Avatar.js';
 export { default as AvatarGroup, type AvatarGroupProps, type AvatarGroupItem } from './generated/components/AvatarGroup/AvatarGroup.js';
 export { default as IconTile, type IconTileProps } from './generated/components/IconTile/IconTile.js';

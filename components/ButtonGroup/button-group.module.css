@@ -7,6 +7,11 @@
   display: inline-flex;
 }
 
+/* 塗りのボタン（secondary・tertiary）は枠を持たないので、並べると境が消える。グループの中では枠線を引いて区切る。 */
+.group > :is([data-variant='secondary'], [data-variant='tertiary']) {
+  --button-border: var(--koyori-color-border);
+}
+
 /* 隣り合う枠線を重ねて1本にし、グループの外側の角だけを丸める。 */
 .group > :not(:first-child) {
   margin-inline-start: -1px;

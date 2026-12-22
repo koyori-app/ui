@@ -1,4 +1,4 @@
-import { For, onMount, onUnMount, onUpdate, setContext, useRef, useStore } from '@builder.io/mitosis';
+import { For, Show, onMount, onUnMount, onUpdate, setContext, useRef, useStore } from '@builder.io/mitosis';
 import highlights from '../shared/highlight.module.css';
 import TabsContext from './tabs.context.lite';
 import { selectedTab, tabId, tabPanelId, listenToTabs, syncTabFocus } from './tabs';
@@ -64,6 +64,9 @@ export default function Tabs(props: TabsProps) {
               aria-controls={tabPanelId(props.id, item.value)} aria-selected={state.selected() === item.value}
               tabIndex={state.selected() === item.value ? 0 : -1} onClick={() => state.select(item.value)}>
               <span class={styles.label}>{item.label}</span>
+              <Show when={item.count !== undefined && item.count !== null}>
+                <span class={styles.count}>{item.count}</span>
+              </Show>
             </button>}
           </For>
         </div>

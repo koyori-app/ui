@@ -267,8 +267,8 @@ const messages = () => latest.map((item) => item.message);
   for (const framework of ['vue', 'react']) {
     const css = read(`packages/${framework}/dist/style.css`);
     assert.match(css, /--koyori-toast-width/, `${framework}: 幅をトークンで変えられる`);
-    assert.match(css, /var\(--toast-color,\s*var\(--toast-variant-color\)\)/, `${framework}: 囲む要素の --toast-color で文字と枠線を上書きできる`);
-    assert.match(css, /var\(--toast-background,\s*var\(--toast-variant-background\)\)/, `${framework}: 囲む要素の --toast-background で背景を上書きできる`);
+    assert.match(css, /border:1px solid var\(--toast-color,\s*var\(--koyori-color-on-accent\)\)/, `${framework}: 囲む要素の --toast-color で枠線を上書きでき、既定は面の上の色`);
+    assert.match(css, /var\(--toast-background,\s*var\(--koyori-color-accent\)\)/, `${framework}: 囲む要素の --toast-background で背景を上書きでき、既定は地と逆の色の面`);
     assert.doesNotMatch(css, /--toast-color:|--toast-background:/, `${framework}: 種類ごとの定義が上書き用の変数を潰さない`);
     assert.match(css, /clip-path:\s*inset\(50%\)/, `${framework}: 読み上げ領域は見た目だけ隠す`);
     assert.match(css, /@starting-style/, `${framework}: 入場の動き`);

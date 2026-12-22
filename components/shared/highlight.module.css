@@ -7,7 +7,7 @@
   height: var(--highlight-height, var(--koyori-control-height-sm));
   transform: translate(var(--highlight-x, 0px), var(--highlight-y, 0px));
   opacity: var(--highlight-opacity, 0);
-  border-radius: var(--koyori-radius-md);
+  border-radius: var(--highlight-radius, var(--koyori-radius-md));
   background: var(--highlight-background, var(--koyori-color-surface-active));
   pointer-events: none;
   transition: var(--highlight-transition,

@@ -7,9 +7,11 @@
   --koyori-line-height-md: 1.5;
 
   /* 入れ子の外側は、利用箇所で内側の角丸 + padding を計算する。 */
-  --koyori-radius-md: 6px;
+  /* チップ（Badge・Tag）の角丸。 */
+  --koyori-radius-sm: 8px;
+  --koyori-radius-md: 12px;
   /* ダイアログやカードなど、浮いた面の角丸。 */
-  --koyori-radius-lg: 12px;
+  --koyori-radius-lg: 28px;
 
   --koyori-space-xs: 4px;
   --koyori-space-sm: 6px;
@@ -24,7 +26,7 @@
   --koyori-motion-fast: 120ms;
   --koyori-motion-base: 220ms;
   --koyori-motion-slow: 320ms;
-  --koyori-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --koyori-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --koyori-ease-pop: cubic-bezier(0.2, 1.4, 0.4, 1);
   /* 選択の面（島）が滑るときのばね。行き過ぎは 5% ほど。 */
   --koyori-motion-spring: 420ms;
@@ -49,33 +51,41 @@
   --koyori-menu-viewport-margin: 8px;
   --koyori-z-menu: 10;
 
-  /* 墨。黒い面に細い線を引き、選択と主操作は白黒を反転した面で示す。
-     色を持つのは成功・情報・警告・エラーだけ。 */
+  /* 青みのある暗い面。面は塗りの濃さで重ね、主操作は白黒を反転した面、選択は青い面で示す。
+     面の重なりは 3 段: 一段沈んだ地（surface-sunken）、面（surface）、その上の塗り（fill → fill-strong）。 */
   color-scheme: dark;
-  --koyori-color-accent: #f2f2f3;
-  --koyori-color-accent-hover: #d6d6da;
-  --koyori-color-on-accent: #0c0c0e;
-  --koyori-color-accent-soft: #232328;
-  --koyori-color-accent-soft-hover: #2e2e34;
-  --koyori-color-accent-subtle: #202025;
-  --koyori-color-text: #f2f2f3;
-  --koyori-color-text-secondary: #a9a9b2;
-  --koyori-color-text-muted: #8a8a94;
-  --koyori-color-text-disabled: #55555e;
-  --koyori-color-surface: #0c0c0e;
+  --koyori-color-accent: #eceef2;
+  --koyori-color-accent-hover: #d3d7df;
+  --koyori-color-on-accent: #15171c;
+  --koyori-color-accent-soft: #20252f;
+  --koyori-color-accent-soft-hover: #2a303c;
+  --koyori-color-accent-subtle: #1c2029;
+  --koyori-color-text: #e3e7ee;
+  --koyori-color-text-secondary: #b8bec9;
+  --koyori-color-text-muted: #9aa1ae;
+  --koyori-color-text-disabled: #5a6170;
+  --koyori-color-surface: #181c24;
+  /* 面より一段沈んだ地。アプリの本文の面など、枠（サイドバー・ヘッダー）の内側に敷く。 */
+  --koyori-color-surface-sunken: #0f1218;
   /* メニュー・ダイアログ・カードなど、地の上に浮く面。 */
-  --koyori-color-surface-raised: #151518;
-  --koyori-color-surface-disabled: #19191c;
-  --koyori-color-surface-hover: #1e1e23;
-  --koyori-color-surface-active: #29292f;
-  --koyori-color-selection: #2c2c33;
-  --koyori-color-selection-indicator: #f2f2f3;
-  --koyori-color-border: #27272d;
+  --koyori-color-surface-raised: #181c24;
+  --koyori-color-surface-disabled: #20252f;
+  --koyori-color-surface-hover: #232936;
+  --koyori-color-surface-active: #2a303c;
+  /* 枠を持たない部品の塗り（チップ・tertiary のボタン）。不透明で、下の面を透かさない。 */
+  --koyori-color-fill: #282f3c;
+  /* fill の上に重ねる塗り（secondary のボタン、fill のホバー）。 */
+  --koyori-color-fill-strong: #353e4e;
+  --koyori-color-selection: #1f3b63;
+  --koyori-color-selection-indicator: #9fd0ff;
+  --koyori-color-border: #262b35;
+  /* 浮かぶ面（メニュー・ダイアログ）の縁。暗い地では影が埋もれるので、地より明るい線で境を取る。 */
+  --koyori-color-border-raised: #3d4554;
   /* 入力欄の境界。背景とのコントラスト比 3:1 以上を保つ。 */
-  --koyori-color-border-strong: #6b6b76;
-  --koyori-color-backdrop: #000000b3;
+  --koyori-color-border-strong: #6c7483;
+  --koyori-color-backdrop: rgb(0 0 0 / 0.4);
   /* 意味の色。文字は地と対応する -subtle 背景の両方に対して 4.5:1 以上を保つ。 */
-  --koyori-color-danger: #ff6369;
+  --koyori-color-danger: #ff8a8e;
   --koyori-color-danger-hover: #ff8589;
   --koyori-color-on-danger: #1f0506;
   --koyori-color-danger-subtle: #2a1113;
@@ -90,33 +100,39 @@
   --koyori-color-mention-subtle: #15202d;
   --koyori-color-mention-self: #ffb224;
   --koyori-color-mention-self-subtle: #332712;
-  --koyori-shadow-panel: 0 24px 56px -16px #000000d9, 0 6px 16px -4px #00000080, inset 0 1px 0 #ffffff0d;
+  --koyori-shadow-panel: 0 4px 20px rgb(0 0 0 / 0.5);
+  /* ダイアログ・ドロワーを浮かせる影。 */
+  --koyori-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.28);
 }
 
-/* 明るい面。考え方は同じで、白黒を入れ替える。 */
+/* 明るい面。考え方は同じで、明暗を入れ替える。 */
 [data-theme='light'] {
   color-scheme: light;
-  --koyori-color-accent: #111114;
-  --koyori-color-accent-hover: #2e2e35;
+  --koyori-color-accent: #1b1c1f;
+  --koyori-color-accent-hover: #33353b;
   --koyori-color-on-accent: #ffffff;
-  --koyori-color-accent-soft: #ececf0;
-  --koyori-color-accent-soft-hover: #dfdfe5;
-  --koyori-color-accent-subtle: #f0f0f3;
-  --koyori-color-text: #111114;
-  --koyori-color-text-secondary: #55555e;
-  --koyori-color-text-muted: #6b6b76;
-  --koyori-color-text-disabled: #a8a8b0;
+  --koyori-color-accent-soft: #e9eef6;
+  --koyori-color-accent-soft-hover: #dfe6f1;
+  --koyori-color-accent-subtle: #f0f4f9;
+  --koyori-color-text: #191c20;
+  --koyori-color-text-secondary: #43474e;
+  --koyori-color-text-muted: #5a5e67;
+  --koyori-color-text-disabled: #a3a8b3;
   --koyori-color-surface: #ffffff;
+  --koyori-color-surface-sunken: #f0f4f9;
   --koyori-color-surface-raised: #ffffff;
-  --koyori-color-surface-disabled: #f3f3f5;
-  --koyori-color-surface-hover: #f0f0f3;
-  --koyori-color-surface-active: #e4e4e9;
-  --koyori-color-selection: #eaeaef;
-  --koyori-color-selection-indicator: #111114;
-  --koyori-color-border: #dedee4;
-  --koyori-color-border-strong: #85858f;
-  --koyori-color-backdrop: #11111466;
-  --koyori-color-danger: #cd2b31;
+  --koyori-color-surface-disabled: #e9eef6;
+  --koyori-color-surface-hover: #edf1f8;
+  --koyori-color-surface-active: #dbe3ef;
+  --koyori-color-fill: #eef3fc;
+  --koyori-color-fill-strong: #dde7f8;
+  --koyori-color-selection: #d3e3fd;
+  --koyori-color-selection-indicator: #0b57d0;
+  --koyori-color-border: #dfe3eb;
+  --koyori-color-border-raised: #dfe3eb;
+  --koyori-color-border-strong: #7b818b;
+  --koyori-color-backdrop: rgb(0 0 0 / 0.4);
+  --koyori-color-danger: #bb2127;
   --koyori-color-danger-hover: #ad2227;
   --koyori-color-on-danger: #ffffff;
   /* 明るい面では淡い色の面を作らない。種類は帯と接頭辞の色で示す。 */
@@ -132,5 +148,5 @@
   --koyori-color-mention-subtle: #dfebf7;
   --koyori-color-mention-self: #8f4e00;
   --koyori-color-mention-self-subtle: #ede3d6;
-  --koyori-shadow-panel: 0 24px 56px -20px #11111440, 0 6px 16px -6px #1111141f;
+  --koyori-shadow-panel: 0 4px 20px rgb(0 0 0 / 0.1);
 }

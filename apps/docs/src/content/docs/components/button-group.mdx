@@ -21,7 +21,7 @@ import ButtonGroupPreview from '../../../components/ButtonGroupPreview.astro';
 | `label` | `string` | 必須 | グループの目的。`aria-label` として読み上げる |
 | 子要素 | `Button` | — | グループに並べるボタン。Vue では既定スロットに置く |
 
-子には Button を置きます。枠線で区切って見せる場合は `variant="tertiary"` を使います。
+子には Button を置きます。`secondary` と `tertiary` は単体では枠を持ちませんが、グループの中では枠線で区切ります。
 Dropdown などルート要素に角丸を持たないコンポーネントは、角丸と枠線が揃いません。
 
 ## 操作とアクセシビリティ

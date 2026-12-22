@@ -11,14 +11,14 @@
   margin: auto;
   /* 背景クリックの判定に使うため、余白は内側の panel が持つ。 */
   padding: 0;
-  border: 1px solid var(--koyori-color-border);
+  border: 1px solid var(--koyori-color-border-raised);
   border-radius: var(--koyori-radius-lg);
   background: var(--koyori-color-surface-raised);
   color: var(--koyori-color-text);
   font-family: var(--koyori-font-family);
   font-size: var(--koyori-font-size-sm);
   line-height: var(--koyori-line-height-sm);
-  box-shadow: var(--koyori-shadow-panel);
+  box-shadow: var(--koyori-shadow-dialog);
   transition: opacity var(--koyori-motion-base) var(--koyori-ease-out),
     transform var(--koyori-motion-spring) var(--koyori-ease-spring),
     /* overlay と display を離散的に遷移させ、閉じるときも縮んで消える。非対応ブラウザーは即時に消える。 */
@@ -38,7 +38,6 @@
 /* ::backdrop はトップレイヤーにあり、DOM の祖先からトークンを継承しないブラウザーがある。 */
 .root::backdrop {
   background: var(--koyori-color-backdrop, #000000b3);
-  backdrop-filter: blur(6px);
   transition: opacity var(--koyori-motion-base) var(--koyori-ease-out),
     overlay var(--koyori-motion-base) allow-discrete,
     display var(--koyori-motion-base) allow-discrete;

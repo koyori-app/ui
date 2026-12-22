@@ -9,9 +9,10 @@
   align-items: center;
   gap: var(--koyori-space-xs);
   padding: var(--label-padding);
-  border: 1px solid var(--koyori-color-border);
-  border-radius: var(--koyori-radius-md);
-  background: var(--koyori-color-accent-subtle);
+  /* 枠を持たない不透明な塗り。枠線の幅だけ残し、outline と強制カラーで色を付ける。 */
+  border: 1px solid transparent;
+  border-radius: var(--koyori-radius-sm);
+  background: var(--koyori-color-fill);
   color: var(--koyori-color-text);
   font-weight: 500;
   font-family: var(--koyori-font-family);
@@ -28,8 +29,6 @@
 
 .tag {
   min-height: calc(var(--koyori-space-md) * 3 + var(--label-padding) * 2 + 2px);
-  border-radius: calc(var(--koyori-radius-md) + var(--label-padding));
-  background: transparent;
 }
 
 /* Badge の色。tone を省くか neutral の soft は上の既定の見た目のまま。 */
@@ -46,6 +45,7 @@
 
 .root[data-appearance='outline'] {
   border-color: var(--koyori-color-border);
+  border-radius: var(--koyori-radius-md);
   background: var(--koyori-color-surface);
   color: var(--koyori-color-text-secondary);
 }

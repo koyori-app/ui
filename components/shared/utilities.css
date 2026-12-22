@@ -1,6 +1,17 @@
 /* CSS Modules ではなく素の CSS。クラス名をハッシュ化せず、利用側の HTML にそのまま書ける。 */
 @import '../tokens.css';
 
+/* Tailwind v4 のリセットは button のカーソルを default にする。押せるボタン（タブなど、自前で置いたものも含む）は指の形にする。 */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* スクロールバー: 細く、つまみは文字色を薄めた色、溝は出さない。詳細度 0 なので、scrollbar-width: none を持つ要素はそのまま隠れる。 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--koyori-color-text) 16%, transparent) transparent;
+}
+
 .koyori-card {
   --koyori-card-padding: var(--koyori-space-xl);
   display: grid;

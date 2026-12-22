@@ -23,10 +23,20 @@
   max-height: min(var(--menu-resolved-max-height, var(--koyori-menu-max-height)), var(--menu-available-height, 60vh));
   overflow: hidden;
   padding: var(--koyori-space-xs);
-  border: 1px solid var(--koyori-color-border);
+  border: 1px solid var(--koyori-color-border-raised);
   border-radius: calc(var(--koyori-radius-md) + var(--koyori-space-xs));
   background: var(--koyori-color-surface-raised);
   box-shadow: var(--koyori-shadow-panel);
+}
+
+/* 項目を選ぶ面（メニュー・候補の一覧）は、角丸 28px・内側 8px の面に、高さ 40px・角丸 20px の項目を並べる。
+   面の角丸（radius-md + space-xs）・内側・項目・ホバーの帯は同じトークンから引くので、面の中だけ値を差し替える。
+   カレンダーなど一覧でない中身を持つ面（DatePicker・IconPicker）は差し替えない。 */
+.panel:is([role='menu'], :has(> [role='listbox'])) {
+  --koyori-radius-md: 20px;
+  --koyori-space-xs: 8px;
+  --koyori-space-lg: 14px;
+  --koyori-control-height-sm: 40px;
 }
 
 .panel:not([data-side]) {
@@ -100,6 +110,12 @@
 }
 
 .item:active:not([aria-disabled='true']) { background: var(--koyori-color-surface-active); }
+
+/* チェックの付いた項目も、選択中の項目と同じ淡い塗りにする。 */
+.item:is([role='menuitemcheckbox'], [role='menuitemradio'])[aria-checked='true'] {
+  background: var(--koyori-color-selection);
+  font-weight: 500;
+}
 
 .itemLabel {
   position: relative;

@@ -18,6 +18,8 @@
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: auto;
+  /* はみ出しは両端を薄くする印（data-more-before/after）で示すので、横スクロールバーは出さない。 */
+  scrollbar-width: none;
   padding: var(--koyori-space-xs);
   /* 溝の角丸は、中の島の角丸 + 溝の余白。 */
   border-radius: calc(var(--koyori-radius-md) + var(--koyori-space-xs));
@@ -84,6 +86,10 @@
 /* ホバーの面は島の下を通す。 */
 .list > [data-hover-highlight] { z-index: 0; }
 .label { position: relative; z-index: 2; display: inline-block; transition: transform var(--koyori-motion-spring) var(--koyori-ease-spring); }
+.tab { display: inline-flex; align-items: center; gap: var(--koyori-space-xs); }
+/* 名の横の件数。地の色を薄く重ね、選んだタブの上でも読めるようにする。 */
+.count { position: relative; z-index: 2; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--koyori-color-text) 8%, transparent); font-size: 0.6875rem; font-variant-numeric: tabular-nums; line-height: 18px; }
+.tab[aria-selected='true'] .count { background: color-mix(in srgb, var(--koyori-color-on-accent) 14%, transparent); }
 .tab:active:not(:disabled) .label { transform: scale(0.94); transition-duration: 80ms; }
 .tab:focus-visible { z-index: 2; }
 

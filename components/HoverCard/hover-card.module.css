@@ -16,7 +16,7 @@
   overflow: auto;
   /* 余白と区切り線は中身が持つ。区切り線が端まで届くようにするため。 */
   padding: 0;
-  border: 1px solid var(--koyori-color-border);
+  border: 1px solid var(--koyori-color-border-raised);
   border-radius: var(--koyori-radius-lg);
   background: var(--koyori-color-surface-raised);
   color: var(--koyori-color-text);
